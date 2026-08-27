@@ -1,0 +1,12 @@
+###
+@BASE_URL = http://localhost:5000
+
+###
+GET {{BASE_URL}}/
+
+###
+GET {{BASE_URL}}/alunos
+
+###
+GET {{BASE_URL}}/alunos/9dd89444-a1ac-11f1-9988-d0c1b57ff4c3
+
