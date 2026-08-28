@@ -4,9 +4,94 @@
 ###
 GET {{BASE_URL}}/
 
+// ROTAS ALUNOS
 ###
 GET {{BASE_URL}}/alunos
 
 ###
-GET {{BASE_URL}}/alunos/9dd89444-a1ac-11f1-9988-d0c1b57ff4c3
+GET {{BASE_URL}}/alunos/0b83c68e-a27b-11f1-9988-d0c1b57ff4c3
 
+###
+POST {{BASE_URL}}/alunos
+Content-Type: application/json
+
+{
+    "nome": "Teste de Inserção de Aluno",
+    "matricula": "20260006"
+}
+
+###
+PUT {{BASE_URL}}/alunos/0b83c68e-a27b-11f1-9988-d0c1b57ff4c3
+Content-Type: application/json
+
+{
+    "nome": "Teste de Atualização de Aluno",
+    "matricula": "20260006"
+}
+
+###
+DELETE {{BASE_URL}}/alunos/0b83caa7-a27b-11f1-9988-d0c1b57ff4c3
+
+// ROTAS EQUIPAMENTOS
+###
+GET {{BASE_URL}}/equipamentos
+
+###
+GET {{BASE_URL}}/equipamentos/0b84804d-a27b-11f1-9988-d0c1b57ff4c3
+
+###
+POST {{BASE_URL}}/equipamentos
+Content-Type: application/json
+
+{
+    "nome": "Teste de Inserção de Equipamento",
+    "numPatrimonio": 10006,
+    "statusEquipamento": "Disponível",
+    "qDiasEmprestimo": 10
+}
+
+###
+PUT {{BASE_URL}}/equipamentos/0b84804d-a27b-11f1-9988-d0c1b57ff4c3
+Content-Type: application/json
+
+{
+    "nome": "Teste de Atualização de Equipamento",
+    "numPatrimonio": "10006",
+    "statusEquipamento": "Disponível",
+    "qDiasEmprestimo": "10"
+}
+
+###
+DELETE {{BASE_URL}}/equipamentos/0b848342-a27b-11f1-9988-d0c1b57ff4c3
+
+// ROTAS EMPRÉSTIMOS
+###
+GET {{BASE_URL}}/emprestimos
+
+###
+GET {{BASE_URL}}/emprestimos/0b851a24-a27b-11f1-9988-d0c1b57ff4c3
+
+###
+POST {{BASE_URL}}/emprestimos
+Content-Type: application/json
+
+{
+    "idAluno": "0b83c68e-a27b-11f1-9988-d0c1b57ff4c3",
+    "idEquipamento": "0b848342-a27b-11f1-9988-d0c1b57ff4c3",
+    "dataRetirada": "2004-05-15",
+    "dataDevolucao": "2005-05-15",
+    "dataLimite": "2006-05-15"
+}
+
+###
+PUT {{BASE_URL}}/emprestimos/0b851a24-a27b-11f1-9988-d0c1b57ff4c3
+Content-Type: application/json
+
+{
+    "dataRetirada": "2004-05-15",
+    "dataDevolucao": "2005-05-15",
+    "dataLimite": "2006-05-15"
+}
+
+###
+DELETE {{BASE_URL}}/emprestimos/0b852c1e-a27b-11f1-9988-d0c1b57ff4c3
