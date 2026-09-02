@@ -3,29 +3,41 @@ CREATE SCHEMA IF NOT EXISTS bdalmoxarifado;
 USE bdalmoxarifado;
 
 CREATE TABLE IF NOT EXISTS Alunos (
-    id VARCHAR(36) PRIMARY KEY DEFAULT (UUID()),
+    id VARCHAR(36) PRIMARY KEY DEFAULT(UUID()),
     nome VARCHAR(255) NOT NULL,
-    matricula INT NOT NULL
+    matricula INT NOT NULL,
+    
+    created_at DATETIME NOT NULL DEFAULT(NOW()),
+    updated_at DATETIME ON UPDATE NOW() DEFAULT(NOW()),
+    deleted_at DATETIME
 );
 
 CREATE TABLE IF NOT EXISTS Equipamentos (
-    id VARCHAR(36) PRIMARY KEY DEFAULT (UUID()),
+    id VARCHAR(36) PRIMARY KEY DEFAULT(UUID()),
     nome VARCHAR(255) NOT NULL,
     numPatrimonio INT NOT NULL,
     statusEquipamento ENUM("Disponível", "Emprestado", "Manutenção") NOT NULL,
-    qDiasEmprestimo INT
+    qDiasEmprestimo INT,
+    
+    created_at DATETIME NOT NULL DEFAULT(NOW()),
+    updated_at DATETIME ON UPDATE NOW() DEFAULT(NOW()),
+    deleted_at DATETIME
 );
 
 CREATE TABLE IF NOT EXISTS Emprestimos (
-    id VARCHAR(36) PRIMARY KEY DEFAULT (UUID()),
-    idAluno VARCHAR(36) DEFAULT (UUID()) NOT NULL,
-    idEquipamento VARCHAR(36) DEFAULT (UUID()) NOT NULL,
+    id VARCHAR(36) PRIMARY KEY DEFAULT(UUID()),
+    idAluno VARCHAR(36) DEFAULT(UUID()) NOT NULL,
+    idEquipamento VARCHAR(36) DEFAULT(UUID()) NOT NULL,
     dataRetirada DATE NOT NULL,
     dataLimite DATE NOT NULL,
     dataDevolucao DATE NOT NULL,
     
-    FOREIGN KEY (idAluno) REFERENCES Alunos(id),
-    FOREIGN KEY (idEquipamento) REFERENCES Equipamentos(id)
+    created_at DATETIME NOT NULL DEFAULT(NOW()),
+    updated_at DATETIME ON UPDATE NOW() DEFAULT(NOW()),
+    deleted_at DATETIME,
+    
+    FOREIGN KEY (idAluno) REFERENCES Alunos(id) ON UPDATE CASCADE,
+    FOREIGN KEY (idEquipamento) REFERENCES Equipamentos(id) ON UPDATE CASCADE
 );
 
 -- 5 Alunos
